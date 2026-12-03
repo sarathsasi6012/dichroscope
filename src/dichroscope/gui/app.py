@@ -713,13 +713,19 @@ class MainWindow(QMainWindow):
     def write_outputs(self):
         if not self.result or self.result.out is None:
             return
-        p = self.session.write_outputs(self.result)
+        try:
+            p = self.session.write_outputs(self.result)
+        except (ValueError, OSError) as e:          # e.g. an id that is not a valid file name
+            return QMessageBox.warning(self, "Dichroscope Studio", str(e))
         self.say(f"written {p} (+ QC / sum-rule figures)")
 
     def export_target(self):
         if not self.result or self.result.out is None:
             return
-        info = self.session.export_target(self.result)
+        try:
+            info = self.session.export_target(self.result)
+        except (ValueError, OSError) as e:
+            return QMessageBox.warning(self, "Dichroscope Studio", str(e))
         self.say(f"fit target -> {info['file']}  ({info['recommended_use']})")
 
     # ---------------------------------------------------------------- curves to CSV

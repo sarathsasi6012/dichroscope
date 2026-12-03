@@ -231,9 +231,12 @@ def test_as_project_accepts_files_and_rejects_random_folders(demo, tmp_path):
 def test_init_with_windows_paths(tmp_path):
     bl = tmp_path / "my bl.toml"
     bl.write_text('[beamline]\nbase = "i10"\n', encoding="utf-8")
-    p = init_project(str(tmp_path / "prj"), name='name "quoted"', beamline=str(bl).replace("/", "\\"),
-                     raw="C:\\data\\BT1", pattern="i10-1-{scan:d}.nxs")
-    assert p.name == 'name "quoted"' and p.beamtimes["BT1"]["raw"] == "C:/data/BT1"
+    # str(bl) is a native path: backslashes on Windows (the case that broke the TOML), slashes elsewhere
+    raw, want = ("C:\\data\\BT1", "C:/data/BT1") if os.name == "nt" else ("/data/BT1", "/data/BT1")
+    p = init_project(str(tmp_path / "prj"), name='name "quoted"', beamline=str(bl), raw=raw,
+                     pattern="i10-1-{scan:d}.nxs")
+    assert p.name == 'name "quoted"' and p.beamtimes["BT1"]["raw"] == want
+    assert os.path.samefile(p.beamline.source, str(bl))
 
 
 def test_suggest_lists_files_when_scans_are_skipped():

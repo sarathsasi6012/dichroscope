@@ -130,6 +130,8 @@ def run_dataset(row, root, detector="TEY", exclude=None, scans=None, curves=Fals
 def write_outputs(result, root, detector="TEY", out_base=None):
     """Write <processed>/<detector>/<id>.txt, the QC figure and (TEY XMCD) the sum-rule figure + curves.
     out_base: write into <out_base>/processed, <out_base>/qc, <out_base>/sumrules instead."""
+    from .project import check_id
+    check_id(result["row"]["id"])     # the id is the file name: same rule on every OS, as in export
     proj = as_project(root, out_base=out_base)
     out_dir = proj.processed_dir(detector)
     qc_dir = proj.qc_dir(detector)
