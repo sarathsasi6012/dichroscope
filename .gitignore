@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ipynb_checkpoints/
+# never commit measured data or credentials
+*.nxs
+*.nx5
+*.h5
+*.hdf5
+*login*
+demo/
+xmcdtools_output/
+_to_delete/

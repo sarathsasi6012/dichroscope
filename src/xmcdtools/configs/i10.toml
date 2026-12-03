@@ -1,0 +1,74 @@
+# Beamline description for Diamond Light Source I10 (BLADE), used by the "i10_nexus" reader.
+# Copy this file and edit it for another beamline, then point a project at it:
+#     [project] beamline = "path/to/my_beamline.toml"
+# Every key not given in a user file falls back to the value here.
+
+[beamline]
+name = "Diamond I10"
+reader = "i10_nexus"                 # i10_nexus | text
+
+[detectors]
+# Scaler channel numbers: spectra are /entry/<prefix><n>/data with <prefix> = mcsh (high-field magnet),
+# mcse (electromagnet), ...; field sweeps are /entry/mac<x><n>/data (3-D [field, polarisation, energy]).
+I0 = 16          # mirror drain current (incident flux)
+TEY = 17         # total electron yield (sample drain current)
+TFY = 18         # front photodiode (fluorescence yield)
+TFY2 = 19        # side photodiode (fluorescence yield, second geometry)
+
+[detector_aliases]
+FY = "TFY"
+TFY_front = "TFY"
+TFY_side = "TFY2"
+side = "TFY2"
+
+[detector_labels]
+TEY = "total electron yield (drain current)"
+TFY = "fluorescence yield, front photodiode"
+TFY2 = "fluorescence yield, side photodiode"
+
+[groups]
+spectrum_prefix = "mcs[a-z]?"        # regex of the scaler group prefix for energy scans
+sweep_prefix = "mac[a-z]+\\d?"       # regex of the prefix for fixed-energy field sweeps
+energy_names = ["energy", "energyh", "pgm_energy", "energyd"]
+
+[paths]
+polarisation = "/entry/instrument/id/polarisation"
+field = ["/entry/instrument/magnet/field", "/entry/instrument/ips/demand_field", "/entry/instrument/ips/field"]
+scan_command = ["/entry/diamond_scan/scan_command", "/entry/scan_command"]
+# temperature sensors, first match wins (electromagnet: Lakeshore 336; high-field magnet: Oxford ITC)
+temperature = ["lakeshore336/tsample", "lakeshore336/cryostat", "itc3_device/sensor_temp", "itc3/sensor_temp"]
+# sample-stage angle groups (<group>/pitch), first match wins; optics groups are ignored
+angle_groups = ["hfm", "em"]
+optics_groups = ["m1", "m3m5", "m6", "pgm", "mirror", "grating"]
+
+[polarisation]
+# file label (lower case) -> canonical label: pc/nc (circular +/-), lh/lv (linear horizontal/vertical)
+map = { pc = "pc", nc = "nc", lh = "lh", lv = "lv" }
+# other beamlines: e.g.  "circ+" = "pc", "circ-" = "nc", "h" = "lh", "v" = "lv"
+
+[temperature]
+# Electromagnet end station: the Lakeshore 'cryostat' channel is the cold head (10 K at base); the sample is
+# at 20 K at base (lowest sample temperature of the end station). Readings <= base_max on base_sensor are
+# replaced by sample_at_base. Set base_sensor = "" to disable.
+base_sensor = "lakeshore336/cryostat"
+base_max = 15.0
+sample_at_base = 20.0
+
+[i0]
+min_fraction = 0.02                  # points with I0 <= min_fraction x median(|I0|) are dropped (beam loss)
+
+[files]
+# scan-number -> file name; one pattern per beamtime can be set in project.toml
+pattern = "i10-{scan:d}.nxs"
+
+[geometry]
+angle_name = "pitch"
+angle_axis = "vertical"              # the sample rotates about the vertical axis
+angle_zero = "normal incidence"
+field_direction = "along the beam"
+xld_note = """The sample angle (hfm/pitch, em/pitch) is a rotation about the VERTICAL axis, 0 = normal incidence \
+(I10 documentation): horizontal plane of incidence -> LH has the component along the sample normal, LV stays in \
+the sample plane: I(LV) = mu_ab, I(LH) = cos^2(a) mu_ab + sin^2(a) mu_c, LV - LH = sin^2(a) (mu_ab - mu_c). \
+QuaXSS: light_direction = (sin a, 0, cos a) with z = normal and the y axis vertical -> i_lv = E || y."""
+helicity_note = """PC = photon spin along the beam = QuaXSS i_lcp (sigma+); NC = i_rcp (sigma-); PC_minus_NC = \
+QuaXSS xmcd for B along +k (put the signed field along the beam in the model)"""

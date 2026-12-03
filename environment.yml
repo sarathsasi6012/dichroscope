@@ -1,0 +1,12 @@
+name: xmcdtools
+channels: [conda-forge]
+dependencies:
+  - python>=3.10
+  - numpy
+  - matplotlib
+  - h5py
+  - pyqt>=6     # or: pip install PyQt6
+  - pytest
+  - pip
+  - pip:
+      - -e .

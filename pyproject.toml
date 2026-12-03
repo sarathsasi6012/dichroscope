@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xmcdtools"
+version = "0.1.0"
+description = "XAS / XMCD / XMLD data reduction, sum rules and hysteresis loops for soft X-ray absorption (Diamond I10 reader included)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Sarath Sasi" }]
+keywords = ["XAS", "XMCD", "XMLD", "X-ray magnetic circular dichroism", "sum rules", "synchrotron", "NeXus", "Diamond I10"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Intended Audience :: Science/Research",
+]
+dependencies = [
+    "numpy>=1.22",
+    "matplotlib>=3.5",
+    "h5py>=3.6",
+    "tomli>=1.1; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+gui = ["PyQt6>=6.2"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+xmcdtools = "xmcdtools.cli:main"
+
+[project.gui-scripts]
+xmcdtools-gui = "xmcdtools.gui:main"
+
+[project.urls]
+Source = "https://github.com/<user>/xmcdtools"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+xmcdtools = ["configs/*.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
