@@ -1,5 +1,5 @@
 """
-test_pipeline.py -- checks the xmcdtools package (process, sumrules, nexus) against exactly known answers.
+test_pipeline.py -- checks the dichroscope package (process, sumrules, nexus) against exactly known answers.
 
     conda activate xmcd
     python 03_analysis/test_pipeline.py
@@ -15,7 +15,7 @@ T5  pipeline: scans with random gain (x0.5-2), noise and a PC/NC drift linear in
 T7  pipeline: a dead detector channel (constant signal) is dropped, not crashing the dataset
 T8  pipeline: edge jump not determinable (tiny edge on a strongly curved background, or an inverse-
     yield dip) -> flagged, normalised to the signed L3 extremum
-T9  notebook path: xmcdtools.steps.show() draws all step figures on synthetic data, gives the same
+T9  notebook path: dichroscope.steps.show() draws all step figures on synthetic data, gives the same
     numbers as pipeline.run_dataset (= run_all.py), and set_exclude() round-trips datasets.csv
 T10 field series (FeI2 folder): synthetic loop with Hc = 0.05 T recovered from the L3 XMCD asymmetry
 T6  pipeline: per-scan I0 dropouts (I0 = 0) do not produce NaN/inf  (needs h5py: writes a small
@@ -28,9 +28,9 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "src")); sys.path.insert(0, HERE)
-from xmcdtools import sumrules as sr        # noqa: E402
-from xmcdtools import nexus                 # noqa: E402
-from xmcdtools.process import process       # noqa: E402
+from dichroscope import sumrules as sr        # noqa: E402
+from dichroscope import nexus                 # noqa: E402
+from dichroscope.process import process       # noqa: E402
 
 RESULTS = []
 
@@ -169,7 +169,7 @@ def t9():
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    from xmcdtools import pipeline, steps
+    from dichroscope import pipeline, steps
     tmp = tempfile.mkdtemp()
     os.makedirs(os.path.join(tmp, "03_analysis"))
     idx = os.path.join(tmp, "03_analysis", "datasets.csv")
@@ -203,8 +203,8 @@ def t9():
 def t10():
     """Field series: synthetic Fe L3 spectra whose XMCD follows a square-ish loop (Hc = 0.05 T) with
     gain drift between scans; the recovered L3 asymmetry must reproduce the loop."""
-    from xmcdtools import fieldseries
-    from xmcdtools.process import process
+    from dichroscope import fieldseries
+    from dichroscope.process import process
     E = np.arange(690.0, 742.0, 0.1)
     L = lambda c, w=0.7: 1 / (1 + ((E - c) / w) ** 2)
     xas = 3 * L(707.8) + 1.5 * L(720.8) + 0.5 * (1 + np.arctan((E - 707.8) / 0.4) / (np.pi / 2))
@@ -242,7 +242,7 @@ def t10():
 def t11():
     """Sum-rule figure: written by write_outputs, and the plotted integrals reproduce p, q, r."""
     import csv
-    from xmcdtools import pipeline
+    from dichroscope import pipeline
     tmp = tempfile.mkdtemp()
     os.makedirs(os.path.join(tmp, "03_analysis"))
     idx = os.path.join(tmp, "03_analysis", "datasets.csv")
@@ -273,7 +273,7 @@ def t11():
 def t12():
     """Short Fe scans (700-720 / 700-730 eV, FeI2 BT2): moved windows give the same normalised L3
     as a full 690-743 eV scan; an aborted scan (one energy) is dropped instead of crashing."""
-    from xmcdtools.normalise import two_step
+    from dichroscope.normalise import two_step
     def fe(E):
         return (0.02 * (E - 690) + 4.0 * np.exp(-0.5 * ((E - 707.8) / 0.6) ** 2)
                 + 1.5 * np.exp(-0.5 * ((E - 720.8) / 0.7) ** 2) + two_step(E, 707.8, 720.8))
@@ -303,10 +303,10 @@ def t13():
     (helicity-dependent) artefact is detected; the axis order is checked; run_hyst writes the outputs."""
     import csv
     import _hyst_synthetic as H
-    from xmcdtools import hysteresis as hy
-    from xmcdtools.hysteresis import _to_field_pol_energy
-    from xmcdtools import hystrun, hysteresis as hy_mod
-    from xmcdtools.project import Project
+    from dichroscope import hysteresis as hy
+    from dichroscope.hysteresis import _to_field_pol_energy
+    from dichroscope import hystrun, hysteresis as hy_mod
+    from dichroscope.project import Project
     lp = hy.analyse_files([H.grid_rec("down"), H.grid_rec("up", seed=1)])[0]
     err = np.nanmax(np.abs(lp["down"]["asym"] - 0.12 * H.Mtrue(lp["down"]["B"], "down")))
     m = lp["metrics"]
@@ -366,7 +366,7 @@ def t14():
     (b) linear-polarisation (XLD) sweep is treated as even in B, (c) a channel without edge signal is 'unusable',
     (d) summary files in the Windows code page (en dash = 0x96) are read by the decks."""
     import _hyst_synthetic as H
-    from xmcdtools import hysteresis as hy
+    from dichroscope import hysteresis as hy
     try:
         import make_presentation as mp      # XMCD_paper deck script (not part of the package)
     except ImportError:
@@ -415,8 +415,8 @@ def t15():
     """Field series of full spectra: A at one energy E* recovers the input (linear) loop, a zero-field point
     with lost edge signal is masked, the lineshape correlation is ~1, the per-field sum-rule ratio is constant,
     the loop is closed; the series-vs-sweep figure and the QC figure are written."""
-    from xmcdtools import fieldseries as fs
-    from xmcdtools.normalise import two_step
+    from dichroscope import fieldseries as fs
+    from dichroscope.normalise import two_step
     E = np.arange(690.0, 742.01, 0.1)
     g = lambda c, w: np.exp(-0.5 * ((E - c) / w) ** 2)
     xas0 = 2.0 * g(707.8, 0.7) + 1.0 * g(720.8, 0.8) + two_step(E, 707.8, 720.8)
@@ -465,7 +465,7 @@ def t16():
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    from xmcdtools.fileio import save_figure
+    from dichroscope.fileio import save_figure
     tmp = tempfile.mkdtemp()
     locked = os.path.join(tmp, "BT1_HYST_Ni_b.png")
     os.makedirs(locked)                                  # cannot be overwritten, like a file held open on Windows

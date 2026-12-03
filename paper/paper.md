@@ -1,5 +1,5 @@
 ---
-title: 'xmcdtools: reproducible reduction of soft X-ray absorption, magnetic circular and linear dichroism data'
+title: 'dichroscope: reproducible reduction of soft X-ray absorption, magnetic circular and linear dichroism data'
 tags:
   - Python
   - X-ray absorption spectroscopy
@@ -22,7 +22,7 @@ bibliography: paper.bib
 # Summary
 X-ray magnetic circular dichroism (XMCD) and X-ray magnetic linear dichroism (XMLD) at the transition-metal L₂,₃ edges give element-specific spin and orbital moments and magnetic anisotropy [@Thole1992; @Carra1993; @Chen1995; @vanderLaan2014].
 
-xmcdtools converts raw beamline files into normalised spectra, dichroism, sum-rule moments with error bars, and element-specific hysteresis loops. It also exports fit targets for multiplet calculations [@Haverkort2016].
+Dichroscope converts raw beamline files into normalised spectra, dichroism, sum-rule moments with error bars, and element-specific hysteresis loops. It also exports fit targets for multiplet calculations [@Haverkort2016].
 
 Every result comes from one function, `pipeline.run_dataset`. The batch command line, the step-by-step Jupyter notebooks and a PyQt6 desktop application all call it. The numbers are therefore identical whichever interface is used.
 

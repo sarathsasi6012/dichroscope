@@ -183,7 +183,7 @@ def enrich(pts, element="Fe", low_frac=0.4):
     """Adds to every field point:
       A_fixed   (PC - NC)/(PC + NC) at E*, the energy of the L3 extremum of the HIGH-FIELD XMCD (one energy for
                 the whole series, unlike A_peak whose energy follows the noise at low field). Same quantity as
-                the fixed-energy sweeps (xmcdtools.hysteresis), so the two can be overlaid; positive along +B.
+                the fixed-energy sweeps (dichroscope.hysteresis), so the two can be overlaid; positive along +B.
       shape_r   correlation of D(E) in the L3 window with the high-field lineshape (sign of B removed):
                 ~1 = same lineshape (A is then proportional to <m_z>), lower = lineshape change or noise
       ratio     m_orb/m_spin,eff = 2q/(9p - 6q) from sumrules.analyse, if the scans reach the post-edge window
@@ -246,7 +246,7 @@ def branches(pts):
 
 
 def as_loop(pts, e_star, element="Fe"):
-    """Series -> the loop structure of xmcdtools.hysteresis (longest down and longest up segment), so that the
+    """Series -> the loop structure of dichroscope.hysteresis (longest down and longest up segment), so that the
     same masking, symmetrisation, opening test and figure are used as for the fixed-energy sweeps."""
     from . import hysteresis as hy
     B = np.array([p["field"] for p in pts], float)

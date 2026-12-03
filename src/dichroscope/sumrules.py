@@ -1,7 +1,7 @@
 """
 sumrules.py -- edge-aware XMCD sum-rule analysis for 3d L2,3 edges (TEY data).
 
-Part of xmcdtools. Replaces `calculate_sum_rules` of legacy/xmcd_utils_original.py.
+Part of dichroscope. Replaces `calculate_sum_rules` of legacy/xmcd_utils_original.py.
 Corrections with respect to the original routine:
   1. r = integral of (mu+ + mu-) (the SUM), as required by the Chen et al. formulas.
      The original used the average (pc+nc)/2  ->  all absolute moments were 2x too large.
@@ -64,7 +64,7 @@ def analyse(E, pc, nc, element, n_h=None, split=None, post=None, step_width=0.5,
     step_shift: rigid shift (eV) of both steps, used by analyse_with_errors for the systematic error
     (r changes by ~ (2/3) h x shift for the L3 step: ~1 % per 0.1 eV for typical spectra).
     step_height: asymptotic height of (mu+ + mu-) steps. For spectra already normalised to edge jump 1
-    by xmcdtools.process (norm_mode "edge") pass 2.0: then a foreign edge in the post-edge window
+    by dichroscope.process (norm_mode "edge") pass 2.0: then a foreign edge in the post-edge window
     (e.g. I M3 at the Ni L2 edge) cannot bias the step."""
     s = EDGES[element]
     n_h = s["n_h"] if n_h is None else n_h

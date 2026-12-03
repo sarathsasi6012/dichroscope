@@ -1,12 +1,12 @@
-"""xmcdtools desktop application (PyQt6 + matplotlib).
+"""Dichroscope Studio: the desktop application of dichroscope (PyQt6 + matplotlib).
 
-    xmcdtools gui [project folder]
+    dichroscope gui [project folder]
 
 Left: the datasets of the index (datasets.csv) and the raw files of each beamtime (with an inventory of
 polarisation, field, temperature, angle, energy range and the detectors present).
 Right: spectra, every processing step, the per-scan table (tick boxes = scans used), sum rules, QC figure,
-hysteresis loops, log. All numbers come from xmcdtools.pipeline, i.e. they are identical to the batch run
-(`xmcdtools run`) and the notebooks.
+hysteresis loops, log. All numbers come from dichroscope.pipeline, i.e. they are identical to the batch run
+(`dichroscope run`) and the notebooks.
 """
 from __future__ import annotations
 
@@ -38,7 +38,7 @@ def _serialise_mathtext():
     $\\mu$ = signal / I$_0$. Parsing takes microseconds, so one lock around it costs nothing."""
     from matplotlib import mathtext
     parse = mathtext.MathTextParser.parse
-    if getattr(parse, "_xmcdtools_lock", False):
+    if getattr(parse, "_dichroscope_lock", False):
         return
     lock = threading.RLock()
 
@@ -46,7 +46,7 @@ def _serialise_mathtext():
     def locked_parse(self, *args, **kwargs):
         with lock:
             return parse(self, *args, **kwargs)
-    locked_parse._xmcdtools_lock = True
+    locked_parse._dichroscope_lock = True
     mathtext.MathTextParser.parse = locked_parse
 
 
@@ -164,7 +164,7 @@ class MainWindow(QMainWindow):
         self.result = None
         self._pending = {}
         self._queue = []                 # jobs waiting for the running one (processing is not thread-safe)
-        self.setWindowTitle(f"xmcdtools {__version__}")
+        self.setWindowTitle(f"Dichroscope Studio {__version__}")
         self.resize(1500, 900)
         self._build()
         if project:
@@ -399,7 +399,7 @@ class MainWindow(QMainWindow):
     def closeEvent(self, event):
         # a QThread destroyed while running aborts the application
         if self._pending:
-            QMessageBox.information(self, "xmcdtools", "A job is still running - close the window when it is done.")
+            QMessageBox.information(self, "Dichroscope Studio", "A job is still running - close the window when it is done.")
             self._queue.clear()
             event.ignore()
             return
@@ -407,7 +407,7 @@ class MainWindow(QMainWindow):
 
     def need_session(self):
         if self.session is None:
-            QMessageBox.information(self, "xmcdtools", "Open a project first.")
+            QMessageBox.information(self, "Dichroscope Studio", "Open a project first.")
             return False
         return True
 
@@ -438,10 +438,10 @@ class MainWindow(QMainWindow):
         try:
             self.session = Session(Project.open(path))
         except Exception as e:
-            QMessageBox.warning(self, "xmcdtools", f"Cannot open {path}:\n{e}")
+            QMessageBox.warning(self, "Dichroscope Studio", f"Cannot open {path}:\n{e}")
             return
         p = self.session.project
-        self.setWindowTitle(f"xmcdtools {__version__} - {p.name} ({p.beamline.name})")
+        self.setWindowTitle(f"Dichroscope Studio {__version__} - {p.name} ({p.beamline.name})")
         self.det.blockSignals(True)
         self.det.clear()
         self.det.addItems(self.session.detectors())
@@ -483,11 +483,11 @@ class MainWindow(QMainWindow):
         if dlg.exec():
             r = dlg.row()
             if not r["id"]:
-                return QMessageBox.warning(self, "xmcdtools", "id is required")
+                return QMessageBox.warning(self, "Dichroscope Studio", "id is required")
             try:
                 self.session.save_row(r)
             except (ValueError, OSError) as e:
-                return QMessageBox.warning(self, "xmcdtools", str(e))
+                return QMessageBox.warning(self, "Dichroscope Studio", str(e))
             self.fill_datasets()
 
     def edit_row(self):
@@ -497,7 +497,7 @@ class MainWindow(QMainWindow):
 
     def delete_row(self):
         r = self.current_row()
-        if r and QMessageBox.question(self, "xmcdtools", f"Remove {r['id']} from the index?") == \
+        if r and QMessageBox.question(self, "Dichroscope Studio", f"Remove {r['id']} from the index?") == \
                 QMessageBox.StandardButton.Yes:
             self.session.delete_row(r["id"])
             self.fill_datasets()
@@ -514,7 +514,7 @@ class MainWindow(QMainWindow):
 
         def done(infos):
             if isinstance(infos, Exception):
-                return QMessageBox.warning(self, "xmcdtools", str(infos))
+                return QMessageBox.warning(self, "Dichroscope Studio", str(infos))
             self.files.setRowCount(len(infos))
             for i, s in enumerate(infos):
                 dets = s.get("detectors") or {}
@@ -535,7 +535,7 @@ class MainWindow(QMainWindow):
     def _adhoc_row(self, dataset_id="preview"):
         files = self.selected_files()
         if not files:
-            QMessageBox.information(self, "xmcdtools", "Select files in the table first.")
+            QMessageBox.information(self, "Dichroscope Studio", "Select files in the table first.")
             return None
         info = [self.session.file_info(os.path.join(self.session.project.raw_dir(self.bt.currentText()), f),
                                        self.bt.currentText()) for f in files]
@@ -567,7 +567,7 @@ class MainWindow(QMainWindow):
         txt = "\n".join(f"{r['id']}: {r['kind']} {r['edge']} {r['first_scan']}-{r['last_scan']} ({r['note']})"
                         for r in rows)
         if not rows:
-            return QMessageBox.information(self, "xmcdtools", "No groups of energy scans found.")
+            return QMessageBox.information(self, "Dichroscope Studio", "No groups of energy scans found.")
         if QMessageBox.question(self, "Auto-group", f"Add {len(rows)} datasets to the index?\n\n{txt[:3000]}") == \
                 QMessageBox.StandardButton.Yes:
             have = {r["id"] for r in self.session.rows()}
@@ -580,7 +580,7 @@ class MainWindow(QMainWindow):
             return
         r = self.current_row()
         if r is None:
-            return QMessageBox.information(self, "xmcdtools", "Select a dataset.")
+            return QMessageBox.information(self, "Dichroscope Studio", "Select a dataset.")
         self.process_row(r, exclude)
 
     def _detector_changed(self, det):
@@ -702,7 +702,7 @@ class MainWindow(QMainWindow):
 
     def save_exclusions(self):
         if not self.result or self.result.row.get("id") in ("", "preview"):
-            return QMessageBox.information(self, "xmcdtools", "Process a dataset of the index first.")
+            return QMessageBox.information(self, "Dichroscope Studio", "Process a dataset of the index first.")
         note, ok = QInputDialog.getText(self, "Exclusions", "reason (appended to the note):")
         if not ok:
             return
@@ -757,7 +757,7 @@ class MainWindow(QMainWindow):
 
     def ask_save_curves(self):
         if not self.shown_curves():
-            return QMessageBox.information(self, "xmcdtools", "Process a dataset and tick the curves to save.")
+            return QMessageBox.information(self, "Dichroscope Studio", "Process a dataset and tick the curves to save.")
         r = self.result
         start = os.path.join(self.session.project.processed_dir(r.detector) if self.session else "",
                              f"{r.row['id']}_{r.detector}_curves.csv")
@@ -766,13 +766,13 @@ class MainWindow(QMainWindow):
             try:
                 self.say(f"curves -> {self.save_curves(path)}")
             except (OSError, ValueError) as e:
-                QMessageBox.warning(self, "xmcdtools", str(e))
+                QMessageBox.warning(self, "Dichroscope Studio", str(e))
 
     # ---------------------------------------------------------------- compare
     def add_to_compare(self):
         r = self.result
         if not r or r.out is None:
-            return QMessageBox.information(self, "xmcdtools", "Process an XMCD, XMLD or XAS dataset first.")
+            return QMessageBox.information(self, "Dichroscope Studio", "Process an XMCD, XMLD or XAS dataset first.")
         res = r.out["res"]
         if res["kind"] == "XMCD":
             dich, dlab = res["xmcd_blc"], "XMCD μ+ − μ−"

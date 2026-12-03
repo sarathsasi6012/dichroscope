@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use xmcdtools, please cite it as below."
-title: "xmcdtools: XAS / XMCD / XMLD data reduction and sum-rule analysis"
+message: "If you use dichroscope, please cite it as below."
+title: "dichroscope: XAS / XMCD / XMLD data reduction and sum-rule analysis"
 authors:
   - family-names: Sasi
     given-names: Sarath

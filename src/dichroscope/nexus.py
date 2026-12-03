@@ -1,5 +1,5 @@
 """Backward-compatible interface of the original XMCD_paper module (read_scan, scan_paths, constants).
-New code: xmcdtools.io (reader registry) and xmcdtools.config (beamline TOML)."""
+New code: dichroscope.io (reader registry) and dichroscope.config (beamline TOML)."""
 import os
 
 from .config import load_beamline

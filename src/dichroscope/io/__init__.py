@@ -4,7 +4,7 @@ Every reader returns the same scan dictionary (keys: file, energy, mu = signal/I
 pc/nc/lh/lv, field (T), temp (K, sample), pitch (deg), sample_name, ...), so all processing is
 independent of the beamline. Register a new reader with
 
-    from xmcdtools.io import register
+    from dichroscope.io import register
     register("mybeamline", read_scan=my_read, scan_info=my_info, extensions=(".dat",))
 
 and select it with  [beamline] reader = "mybeamline"  in a beamline TOML file.

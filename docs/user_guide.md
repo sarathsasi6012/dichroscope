@@ -1,7 +1,7 @@
 # User guide
 
 ## 1 Project
-`xmcdtools init <folder>` creates:
+`dichroscope init <folder>` creates:
 - `project.toml`;
 - `datasets.csv`;
 - `raw/BT1/`;
@@ -48,7 +48,7 @@ There is one row per group of scans that are averaged together.
 | exclude | `;`-separated file names left out. Set this from the notebooks or the GUI. |
 | note | free text |
 
-`xmcdtools suggest --write` proposes rows. It groups consecutive scans whose energy range, field, temperature, angle and type of polarisation are the same.
+`dichroscope suggest --write` proposes rows. It groups consecutive scans whose energy range, field, temperature, angle and type of polarisation are the same.
 
 ## 3 Detectors
 Detectors are named in the beamline file. For I10 they are:
@@ -63,7 +63,7 @@ The aliases `FY`, `TFY_front`, `TFY_side` and `side` are also accepted.
 
 If a detector was not recorded in a file, that file is skipped with a clear message. A constant or empty channel is dropped and flagged in the QC.
 
-## 4 GUI (`xmcdtools gui [project]`)
+## 4 GUI (`dichroscope gui [project]`)
 **Left panel**
 - **Datasets:** the index, with a filter. Double-click a row to process it.
 - **Files:** the raw files of a beamtime, with their metadata and the detectors present. Select files, then:
@@ -100,7 +100,7 @@ one (the last dataset clicked) is run.
 - **Log**.
 
 ## 5 Notebooks
-`xmcdtools notebooks .` builds one notebook with one section per dataset. Each section calls `show(id)` and has the exclusion example cells. `show` is defined in the first cell: it calls `xs.show` and, when a dataset cannot be processed (for example an empty detector channel), prints the reason instead of stopping "Run All".
+`dichroscope notebooks .` builds one notebook with one section per dataset. Each section calls `show(id)` and has the exclusion example cells. `show` is defined in the first cell: it calls `xs.show` and, when a dataset cannot be processed (for example an empty detector channel), prints the reason instead of stopping "Run All".
 
 ## 6 Outputs
 | path | content |

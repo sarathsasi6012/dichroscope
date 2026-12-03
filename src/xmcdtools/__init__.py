@@ -1,25 +1,35 @@
-"""xmcdtools -- XAS / XMCD / XMLD data reduction, sum rules and hysteresis loops for soft X-ray absorption
-(beamline-independent processing; readers for Diamond I10 NeXus files and plain text).
+"""Old name of dichroscope (renamed 2026-12). ``import xmcdtools`` and ``import xmcdtools.<module>`` still work and
+give the dichroscope modules themselves, so old notebooks and scripts run unchanged. Use ``import dichroscope``.
+This alias will be removed in a later release."""
+import importlib
+import importlib.abc
+import importlib.util
+import sys
+import warnings
 
-Modules
-    config     beamline description (TOML): detector channels, metadata paths, rules
-    io         reader registry (i10_nexus, text); read_scan(), read_sweep(), scan_info()
-    project    Project: raw folders, dataset index (datasets.csv), output folders
-    edges      element settings (windows, L3/L2, split, n_h)
-    normalise  common_grid(), two_step(), edge_normalise()
-    process    process(): matching, background, edge jump, XMCD/XMLD
-    sumrules   analyse(), analyse_with_errors()
-    pipeline   run_dataset(), run_project(), write_outputs()
-    hysteresis field-sweep loops; hystrun.run_project()
-    fieldseries XMCD asymmetry vs field from series of spectra
-    export     fit targets for multiplet codes (Quanty, QuaXSS, ...)
-    inventory  file inventory, automatic dataset grouping
-    steps      step-by-step figures for notebooks and the GUI
-    gui        PyQt6 desktop application (xmcdtools gui)
-"""
-from .edges import EDGES
-from . import config, io, normalise, process, sumrules, output, datasets, project, pipeline  # noqa: F401
-from .project import Project, init_project  # noqa: F401
-from .config import load_beamline  # noqa: F401
+import dichroscope as _new
 
-__version__ = "0.1.0"
+warnings.warn("xmcdtools has been renamed to dichroscope: use 'import dichroscope' (the old name will be removed "
+              "in a later release)", FutureWarning, stacklevel=2)
+
+
+class _Alias(importlib.abc.MetaPathFinder, importlib.abc.Loader):
+    """xmcdtools.<name> -> the module object dichroscope.<name> (one module, not a copy)."""
+
+    def find_spec(self, name, path=None, target=None):
+        if name.startswith(__name__ + "."):
+            return importlib.util.spec_from_loader(name, self)
+        return None
+
+    def create_module(self, spec):
+        return importlib.import_module("dichroscope" + spec.name[len(__name__):])
+
+    def exec_module(self, module):
+        pass
+
+
+if not any(isinstance(f, _Alias) for f in sys.meta_path):
+    sys.meta_path.insert(0, _Alias())
+
+globals().update({k: v for k, v in vars(_new).items() if not k.startswith("__")})
+__version__ = _new.__version__

@@ -1,8 +1,8 @@
-# xmcdtools
+# Dichroscope
 
 **Data reduction for soft X-ray absorption: XAS, XMCD and XMLD (X-ray magnetic linear dichroism), sum rules, and element-specific hysteresis loops.**
 
-xmcdtools turns raw beamline files into normalised spectra, dichroism, and sum-rule moments with error bars. It also produces hysteresis loops and fit targets for multiplet codes. The same code path runs from the command line, from Jupyter notebooks and from a desktop GUI.
+Dichroscope turns raw beamline files into normalised spectra, dichroism, and sum-rule moments with error bars. It also produces hysteresis loops and fit targets for multiplet codes. The same code path runs from the command line, from Jupyter notebooks and from a desktop GUI.
 
 The processing does not depend on the beamline. Readers are included for **Diamond I10** NeXus files and for plain column text. Any other beamline is described in a short TOML file.
 
@@ -49,19 +49,19 @@ pip install -e .[gui,dev]
 
 ## Quick start
 ```bash
-xmcdtools init MyBeamtime --raw "D:/data/i10" --pattern "i10-1-{scan:d}.nxs"
+dichroscope init MyBeamtime --raw "D:/data/i10" --pattern "i10-1-{scan:d}.nxs"
 cd MyBeamtime
-xmcdtools inventory          # every file: kind, polarisation, B, T, angle, energy range, detectors
-xmcdtools suggest --write    # proposed datasets -> datasets.csv (check them!)
-xmcdtools gui .              # inspect, exclude scans, export
-xmcdtools run . -d TEY -d TFY -d TFY2
-xmcdtools hyst .
-xmcdtools export .           # fit targets
+dichroscope inventory          # every file: kind, polarisation, B, T, angle, energy range, detectors
+dichroscope suggest --write    # proposed datasets -> datasets.csv (check them!)
+dichroscope gui .              # inspect, exclude scans, export
+dichroscope run . -d TEY -d TFY -d TFY2
+dichroscope hyst .
+dichroscope export .           # fit targets
 ```
 
 From Python:
 ```python
-from xmcdtools import Project, pipeline, steps
+from dichroscope import Project, pipeline, steps
 proj = Project.open("MyBeamtime")
 out = pipeline.run_dataset(proj.get_row("BT1_XMCD_Ni_NiI2"), proj, "TEY", curves=True)
 steps.set_project("MyBeamtime"); steps.show("BT1_XMCD_Ni_NiI2")      # every step, in a notebook
@@ -69,7 +69,7 @@ steps.set_project("MyBeamtime"); steps.show("BT1_XMCD_Ni_NiI2")      # every ste
 
 To try everything without measured data:
 ```python
-from xmcdtools.testing import make_demo_project
+from dichroscope.testing import make_demo_project
 make_demo_project("demo")              # synthetic I10 NeXus files with known sum-rule values
 ```
 
@@ -85,4 +85,4 @@ make_demo_project("demo")              # synthetic I10 NeXus files with known su
 - The NeXus tests need h5py.
 
 ## License
-MIT. See `LICENSE`. If you use xmcdtools, please cite it (`CITATION.cff`).
+MIT. See `LICENSE`. If you use dichroscope, please cite it (`CITATION.cff`).

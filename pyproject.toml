@@ -3,7 +3,7 @@ requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "xmcdtools"
+name = "dichroscope"
 version = "0.1.0"
 description = "XAS / XMCD / XMLD data reduction, sum rules and hysteresis loops for soft X-ray absorption (Diamond I10 reader included)"
 readme = "README.md"
@@ -30,19 +30,20 @@ gui = ["PyQt6>=6.2"]
 dev = ["pytest>=7.0"]
 
 [project.scripts]
-xmcdtools = "xmcdtools.cli:main"
+dichroscope = "dichroscope.cli:main"
+xmcdtools = "dichroscope.cli:main"       # old name, kept for one release
 
 [project.gui-scripts]
-xmcdtools-gui = "xmcdtools.gui:main"
+dichroscope-studio = "dichroscope.gui:main"
 
 [project.urls]
-Source = "https://github.com/<user>/xmcdtools"
+Source = "https://github.com/<user>/dichroscope"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-xmcdtools = ["configs/*.toml"]
+dichroscope = ["configs/*.toml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

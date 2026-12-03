@@ -15,13 +15,13 @@ pytest.importorskip("PyQt6.QtWidgets", exc_type=ImportError)
 from PyQt6.QtCore import Qt  # noqa: E402
 from PyQt6.QtWidgets import QApplication  # noqa: E402
 
-from xmcdtools.testing import make_demo_project  # noqa: E402
+from dichroscope.testing import make_demo_project  # noqa: E402
 
 
 @pytest.fixture(scope="module")
 def win(tmp_path_factory):
     app = QApplication.instance() or QApplication([])
-    from xmcdtools.gui.app import MainWindow
+    from dichroscope.gui.app import MainWindow
     proj = make_demo_project(str(tmp_path_factory.mktemp("gui")), fmt="text")
     rows = proj.rows()
     proj.write_rows(rows + [dict(r, id=f"{r['id']}_c{k}") for k in range(4) for r in rows if r["kind"] == "XMCD"])

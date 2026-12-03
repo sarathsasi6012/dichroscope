@@ -1,6 +1,16 @@
 # Changelog
 
-## Unreleased (2026-11-30)
+## Unreleased (2026-12-03)
+Renamed: **xmcdtools is now dichroscope**; the desktop application is **Dichroscope Studio**.
+- `pip install dichroscope`, `import dichroscope`, command `dichroscope ...`; the GUI also starts with
+  `dichroscope-studio`.
+- Old code keeps working for now: `import xmcdtools` / `import xmcdtools.steps` give the dichroscope modules (with a
+  FutureWarning), and the `xmcdtools` command still runs. Both will be removed in a later release.
+- Projects without project.toml (`Project.from_index`) write to `dichroscope_output/`; an existing
+  `xmcdtools_output/` folder is still used.
+- Numbers unchanged.
+
+## 2026-11-30
 GUI:
 - Changing the detector reprocesses the dataset on screen at once (a previewed scan selection is kept).
 - Compare tab: overlay the XAS and the dichroism of several datasets (any detector), optionally scaled to the L3

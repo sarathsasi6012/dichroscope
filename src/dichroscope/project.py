@@ -1,6 +1,6 @@
 """A measurement project: raw-data folders, the dataset index (datasets.csv) and the output folders.
 
-project.toml (created by ``xmcdtools init``):
+project.toml (created by ``dichroscope init``):
 
     [project]
     name = "MI2_rGO"
@@ -67,7 +67,7 @@ class Project:
         if os.path.isfile(os.path.join(path, "03_analysis", "datasets.csv")) or os.path.isdir(
                 os.path.join(path, "03_analysis")):
             return cls.legacy_layout(path)
-        raise FileNotFoundError(f"{path}: no project.toml (run 'xmcdtools init {path}') and no XMCD_paper layout")
+        raise FileNotFoundError(f"{path}: no project.toml (run 'dichroscope init {path}') and no XMCD_paper layout")
 
     @classmethod
     def _from_toml(cls, path):
@@ -108,7 +108,8 @@ class Project:
         """A project from a bare datasets.csv: raw files next to it (or in ``raw``), outputs in ``out``."""
         d = os.path.dirname(os.path.abspath(csv_path))
         raw = os.path.abspath(raw or d)
-        out = os.path.abspath(out or os.path.join(d, "xmcdtools_output"))
+        old = os.path.join(d, "xmcdtools_output")        # output folder of the old name is reused
+        out = os.path.abspath(out or (old if os.path.isdir(old) else os.path.join(d, "dichroscope_output")))
         return cls(root=d, index=os.path.abspath(csv_path), beamline=load_beamline(beamline), name=os.path.basename(d),
                    beamtimes={"*": dict(raw=raw)}, processed=os.path.join(out, "processed"),
                    figures=os.path.join(out, "figures"), targets=os.path.join(out, "fit_targets"))
@@ -295,7 +296,7 @@ def _toml_str(s):
     return json.dumps(str(s), ensure_ascii=False)
 
 
-PROJECT_TOML = """# xmcdtools project file (paths relative to this folder)
+PROJECT_TOML = """# dichroscope project file (paths relative to this folder)
 [project]
 name = "{name}"
 beamline = "{beamline}"          # built-in: {builtins}; or a path to your own beamline .toml

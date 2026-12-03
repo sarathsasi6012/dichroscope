@@ -8,7 +8,7 @@ TESTS = [L.t1_t2_t3, L.t4_t5, L.t7_t8, L.t9, L.t10, L.t11, L.t12, L.t13, L.t14, 
 
 @pytest.mark.parametrize("fn", TESTS, ids=[f.__name__ for f in TESTS])
 def test_legacy(fn):
-    from xmcdtools import pipeline, steps
+    from dichroscope import pipeline, steps
     saved = (pipeline.load_scans, steps._ROOT, steps._INDEX, steps._OUT)
     n0 = len(L.RESULTS)
     try:

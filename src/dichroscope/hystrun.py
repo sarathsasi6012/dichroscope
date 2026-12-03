@@ -1,5 +1,5 @@
 """Batch processing of fixed-energy field sweeps (hysteresis loops) of a project (kind HYST in the index).
-Ported from XMCD_paper/03_analysis/run_hyst.py; numerics in xmcdtools.hysteresis."""
+Ported from XMCD_paper/03_analysis/run_hyst.py; numerics in dichroscope.hysteresis."""
 import csv
 import os
 

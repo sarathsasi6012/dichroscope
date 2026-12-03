@@ -1,4 +1,4 @@
-name: xmcdtools
+name: dichroscope
 channels: [conda-forge]
 dependencies:
   - python>=3.10

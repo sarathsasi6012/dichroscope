@@ -1,4 +1,4 @@
-"""Backward-compatible helpers of the original XMCD_paper module. New code: xmcdtools.project.Project."""
+"""Backward-compatible helpers of the original XMCD_paper module. New code: dichroscope.project.Project."""
 import csv
 
 from .project import LEGACY_RAW as RAW_SUBDIR  # noqa: F401

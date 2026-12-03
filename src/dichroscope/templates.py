@@ -1,6 +1,6 @@
 """Project templates: a step-by-step notebook per beamtime and an analysis guide.
 
-    xmcdtools notebooks <project>         # (re)build notebooks/steps_<beamtime>.ipynb from datasets.csv
+    dichroscope notebooks <project>         # (re)build notebooks/steps_<beamtime>.ipynb from datasets.csv
 """
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import os
 INTRO = r"""# {title}: step-by-step XAS / XMCD / XMLD processing
 
 Every dataset section shows each processing step with exactly the code of the batch run
-(`xmcdtools run`, `xmcdtools.pipeline`) and of the GUI, so what you see here is what ends up in `processed/`.
+(`dichroscope run`, `dichroscope.pipeline`) and of the GUI, so what you see here is what ends up in `processed/`.
 
 | step | what is done | what to look for |
 |---|---|---|
@@ -30,7 +30,7 @@ fluorescence = line shape only, no sum rules).
 """
 
 SETUP = """%matplotlib inline
-import xmcdtools.steps as xs
+import dichroscope.steps as xs
 xs.set_project(r"{root}")
 DET = "TEY"            # "TEY", "TFY" (front photodiode) or "TFY2" (side photodiode)
 
@@ -47,7 +47,7 @@ def show(dataset_id, **kw):
 xs.overview({bt}, DET)"""
 
 FINAL = """# after changing exclusions: reprocess everything
-import xmcdtools.pipeline as pl
+import dichroscope.pipeline as pl
 for det in ("TEY", "TFY"):
     pl.run_project(r"{root}", det)"""
 
@@ -99,22 +99,22 @@ def build_notebook(project, beamtime=None, path=None, title=None):
 GUIDE = """# Analysis guide ({name})
 
 1. Put the raw files in the folders named in `project.toml` ([beamtimes.*] raw) and set the file-name `pattern`.
-2. `xmcdtools inventory .` lists every file (kind, polarisation, field, temperature, angle, energy range,
+2. `dichroscope inventory .` lists every file (kind, polarisation, field, temperature, angle, energy range,
    detectors present) in `inventory.csv`: use it to group scans into datasets.
 3. Fill `datasets.csv`: one row per group of scans averaged together
    (`id, beamtime, sample, edge, kind, first_scan, last_scan, field_T, temp_K, polar_deg, exclude, note`;
    kind = XMCD | XMLD | XAS | HYST | SKIP; or list files/globs in the optional `files` column).
-   The GUI (`xmcdtools gui .`) can build the rows by selecting files.
-4. Inspect each dataset: GUI, or `xmcdtools notebooks .` and the notebooks in `notebooks/`.
+   The GUI (`dichroscope gui .`) can build the rows by selecting files.
+4. Inspect each dataset: GUI, or `dichroscope notebooks .` and the notebooks in `notebooks/`.
    Exclude bad scans there (stored in `datasets.csv`).
-5. Batch: `xmcdtools run . --detector TEY` (and TFY, TFY2); loops: `xmcdtools hyst .`;
-   fit targets for multiplet codes: `xmcdtools export .`.
+5. Batch: `dichroscope run . --detector TEY` (and TFY, TFY2); loops: `dichroscope hyst .`;
+   fit targets for multiplet codes: `dichroscope export .`.
 
 Outputs: `processed/<detector>/<id>.txt` (+ `summary.csv`), `figures/qc/<detector>/<id>.png`,
 `figures/sumrules/<id>.png`, `processed/hyst/`, `processed/fit_targets/`.
 
 Conventions: mu+ - mu- = -sign(B) (PC - NC) (Chen et al., PRL 75, 152 (1995)); XLD = LV - LH. Sum rules use the
-nominal hole number of `xmcdtools/edges.py` (override per project in `project.toml`, table `[edges.<element>]`),
+nominal hole number of `dichroscope/edges.py` (override per project in `project.toml`, table `[edges.<element>]`),
 P_circ = 1 and no jj-mixing correction (needed for early 3d metals: Piamonteze et al., PRB 80, 184410 (2009)).
 """
 

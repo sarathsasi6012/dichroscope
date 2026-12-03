@@ -1,12 +1,12 @@
 """File inventory and automatic grouping of scans into datasets.
 
-    infos = inventory.scan_folder(folder)          # one dict per file (xmcdtools.io.scan_info)
+    infos = inventory.scan_folder(folder)          # one dict per file (dichroscope.io.scan_info)
     rows = inventory.suggest_datasets(infos, beamtime="BT1")   # proposed datasets.csv rows
 
 Grouping rule: consecutive energy scans (in scan-number order) belong to one dataset while the energy range
 (+-1 eV), the field magnitude and sign (+-2 % / 5 mT), the temperature (+-1 K or 5 %), the sample angle (+-0.5 deg)
 and the polarisation type (circular pc/nc or linear lh/lv) stay the same. The edge is guessed from the energy
-range (xmcdtools.edges). The proposal is a starting point: check it, then save it to datasets.csv.
+range (dichroscope.edges). The proposal is a starting point: check it, then save it to datasets.csv.
 """
 from __future__ import annotations
 

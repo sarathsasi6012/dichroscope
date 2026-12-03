@@ -12,5 +12,6 @@ dist/
 *.hdf5
 *login*
 demo/
+dichroscope_output/
 xmcdtools_output/
 _to_delete/

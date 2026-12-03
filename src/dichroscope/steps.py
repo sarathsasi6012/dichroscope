@@ -1,12 +1,12 @@
 """Step-by-step inspection of one dataset, for the notebooks in 03_notebooks/.
 
-    from xmcdtools import steps as xs
+    from dichroscope import steps as xs
     xs.show("BT2_XMCD_NI_Ni")                                   # exclusions from datasets.csv
     xs.show("BT2_XMCD_NI_Ni", exclude=["i10-1-44475.nxs"])      # preview another choice
     xs.show("BT2_XMCD_NI_Ni", exclude=[...], save=True, note="why")   # keep it (datasets.csv)
     xs.show(..., write=True)                                    # also write 04_processed + QC png
 
-The numbers are produced by xmcdtools.pipeline.run_dataset, i.e. exactly what run_all.py writes.
+The numbers are produced by dichroscope.pipeline.run_dataset, i.e. exactly what run_all.py writes.
 Figures, one per step:
   1  raw: detector signal, I0, mu = signal/I0 for every scan (excluded scans grey, dashed)
   2  scan matching (gain on the pre-edge) and the background + 2:1 two-step edge-jump fit on the

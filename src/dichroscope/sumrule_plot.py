@@ -153,7 +153,7 @@ def save_curves(sr, path):
     pad = lambda y: np.concatenate([y, np.full(n - len(y), np.nan)])
     cols = [c["E"], c["mu_plus"], c["mu_minus"], c["mu_sum"], c["step"], c["mu_sum"] - c["step"],
             c["dmu_raw"], c["baseline"], c["dmu"], pad(c["int_dmu"]), pad(c["int_r"])]
-    hdr = ("sum-rule curves (xmcdtools.sumrule_plot)\n"
+    hdr = ("sum-rule curves (dichroscope.sumrule_plot)\n"
            f"p={sr['p']:.5f} q={sr['q']:.5f} r={sr['r']:.5f} step={sr['step']:.5f} split={c['split']} "
            f"integration_end={c['Ei'][-1]:.2f} n_h={sr['n_h']} ratio={sr['ratio']:.5f}\n"
            "E mu_plus mu_minus mu_sum step mu_sum-step dmu_raw xmcd_baseline dmu int_dmu int_r")

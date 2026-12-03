@@ -51,7 +51,7 @@ def _dec(v):
 
 # ----------------------------------------------------------------------------------------------- reading
 def read_fixed(path, detector="TEY", beamline=None):
-    """Read one fixed-energy field sweep (see xmcdtools.io.i10.read_sweep). Returns dict(file, kind 'grid'|'single',
+    """Read one fixed-energy field sweep (see dichroscope.io.i10.read_sweep). Returns dict(file, kind 'grid'|'single',
     field, i0, sig, pol, energy, temp, pitch, command)."""
     from .io import read_sweep
     return read_sweep(path, detector, beamline=beamline)
@@ -546,7 +546,7 @@ def save_loop(loop, path):
     a, b = br0["pair"]
     from .output import scan_label
     files = (loop["down"] or {}).get("files", []) + (loop["up"] or {}).get("files", [])
-    head = (f"fixed-energy field sweep (xmcdtools.hysteresis); branch 0 = down (+Bmax -> -Bmax), 1 = up\n"
+    head = (f"fixed-energy field sweep (dichroscope.hysteresis); branch 0 = down (+Bmax -> -Bmax), 1 = up\n"
             f"A = (X_{a} - X_{b}) / (X_{a} + X_{b}),  X = I/I0(E_main) - I/I0(E_pre);  E_pre = {br0['E_pre']:.3f} eV, "
             f"E_main = {br0['E_main']:.3f} eV;  scans: {scan_label(files)}\n"
             "A_sym = [A_down(B) - A_up(-B)]/2, A_even = [A_down(B) + A_up(-B)]/2 (rows of branch 0); with one branch "

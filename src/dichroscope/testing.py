@@ -1,6 +1,6 @@
 """Synthetic data in the I10 layouts (for tests, the demo project and the documentation; NOT measured data).
 
-    from xmcdtools.testing import make_demo_project
+    from dichroscope.testing import make_demo_project
     make_demo_project("demo")                 # I10 NeXus files (needs h5py) + project.toml + datasets.csv
     make_demo_project("demo", fmt="text")     # the same spectra as column-text files (no h5py needed)
 

@@ -9,14 +9,14 @@ import warnings
 import numpy as np
 import pytest
 
-from xmcdtools import _minitoml, export, fieldseries, hysteresis as hy, pipeline, sumrules
-from xmcdtools.inventory import _num, suggest_datasets
-from xmcdtools.io import list_files
-from xmcdtools.io.text import read_scan as read_text, write_scan
-from xmcdtools.normalise import common_grid
-from xmcdtools.process import process
-from xmcdtools.project import Project, as_project, check_id, init_project, safe_name
-from xmcdtools.testing import make_demo_project, ni_lh_lv, ni_pc_nc
+from dichroscope import _minitoml, export, fieldseries, hysteresis as hy, pipeline, sumrules
+from dichroscope.inventory import _num, suggest_datasets
+from dichroscope.io import list_files
+from dichroscope.io.text import read_scan as read_text, write_scan
+from dichroscope.normalise import common_grid
+from dichroscope.process import process
+from dichroscope.project import Project, as_project, check_id, init_project, safe_name
+from dichroscope.testing import make_demo_project, ni_lh_lv, ni_pc_nc
 
 E = np.arange(840.0, 880.01, 0.1)
 M_ORB = -4 * -0.7 * 2.0 / (3 * 11.0)          # closed form of the demo spectra (Chen et al. 1995)
@@ -284,7 +284,7 @@ def test_processed_files_are_utf8(demo, tmp_path):
 
 
 def test_notebook_template_continues_after_a_failing_dataset(demo):
-    from xmcdtools.templates import build_notebook
+    from dichroscope.templates import build_notebook
     import json
     nb = json.load(open(build_notebook(demo), encoding="utf-8"))
     ns = {}
@@ -311,7 +311,7 @@ def test_gui_runs_one_job_at_a_time(demo):
     import time
     from PyQt6.QtWidgets import QApplication
     app = QApplication.instance() or QApplication([])
-    from xmcdtools.gui.app import MainWindow
+    from dichroscope.gui.app import MainWindow
     w = MainWindow(demo.root)
     got = []
     w.show_result = lambda r: got.append((r.row["id"], r.error))

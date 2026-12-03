@@ -1,5 +1,5 @@
 """Minimal TOML reader used only when neither tomllib (Python >= 3.11) nor tomli is installed.
-Supports what the xmcdtools files use: [tables], [a.b] tables, key = value with strings ("..." / '...'),
+Supports what the dichroscope files use: [tables], [a.b] tables, key = value with strings ("..." / '...'),
 multi-line \"\"\" strings (with line-ending backslashes), numbers, booleans, arrays and inline tables, comments."""
 import re
 

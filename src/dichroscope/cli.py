@@ -1,4 +1,4 @@
-"""Command line:  xmcdtools <command> [project folder] [options]
+"""Command line:  dichroscope <command> [project folder] [options]
 
     init       create project.toml, datasets.csv, raw/, ANALYSIS_GUIDE.md and a notebook template
     inventory  list every raw file (kind, polarisation, B, T, angle, energy range, detectors) -> inventory_*.csv
@@ -22,7 +22,7 @@ def _proj(path):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="xmcdtools", description="XAS / XMCD / XMLD analysis",
+    ap = argparse.ArgumentParser(prog="dichroscope", description="XAS / XMCD / XMLD analysis",
                                  formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("init")
@@ -57,7 +57,7 @@ def main(argv=None):
         from .project import init_project
         pr = init_project(a.folder, a.name, a.beamline, a.raw, a.pattern)
         print(f"project '{pr.name}' in {pr.root}\n  edit project.toml (raw folders, file pattern), then:\n"
-              f"  xmcdtools inventory \"{pr.root}\"   and   xmcdtools gui \"{pr.root}\"")
+              f"  dichroscope inventory \"{pr.root}\"   and   dichroscope gui \"{pr.root}\"")
     elif a.cmd == "info":
         pr = _proj(a.project)
         bl = pr.beamline

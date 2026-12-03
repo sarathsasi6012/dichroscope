@@ -1,7 +1,7 @@
 # Describing another beamline
 
 ## Option A: a NeXus/HDF5 layout close to I10
-Write a TOML file containing only the keys that differ from `src/xmcdtools/configs/i10.toml`:
+Write a TOML file containing only the keys that differ from `src/dichroscope/configs/i10.toml`:
 
 ```toml
 [beamline]
@@ -34,7 +34,7 @@ Then set `beamline = "my_beamline.toml"` in `project.toml`.
 Write a reader that returns the scan dictionary, then register it:
 
 ```python
-from xmcdtools.io import register
+from dichroscope.io import register
 
 def read_scan(path, detector="TEY", beamline=None):
     ...

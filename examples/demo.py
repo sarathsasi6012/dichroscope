@@ -2,12 +2,12 @@
 
     python examples/demo.py demo_project          # NeXus files (needs h5py)
     python examples/demo.py demo_project text     # text files
-Then:  xmcdtools gui demo_project
+Then:  dichroscope gui demo_project
 """
 import sys
 
-from xmcdtools import pipeline, hystrun
-from xmcdtools.testing import make_demo_project
+from dichroscope import pipeline, hystrun
+from dichroscope.testing import make_demo_project
 
 folder = sys.argv[1] if len(sys.argv) > 1 else "demo_project"
 fmt = sys.argv[2] if len(sys.argv) > 2 else "nexus"

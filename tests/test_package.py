@@ -9,9 +9,9 @@ import os
 import numpy as np
 import pytest
 
-from xmcdtools import config, io, pipeline, sumrules
-from xmcdtools.project import Project, init_project
-from xmcdtools.testing import make_demo_project, ni_pc_nc
+from dichroscope import config, io, pipeline, sumrules
+from dichroscope.project import Project, init_project
+from dichroscope.testing import make_demo_project, ni_pc_nc
 
 try:
     import h5py  # noqa: F401
@@ -48,7 +48,7 @@ def test_user_beamline_merge(tmp_path):
 
 
 def test_text_reader(tmp_path):
-    from xmcdtools.io.text import write_scan
+    from dichroscope.io.text import write_scan
     E = np.linspace(840, 880, 101)
     i0 = np.full_like(E, 2.0)
     i0[10] = 0.0
@@ -93,7 +93,7 @@ def test_exclusions_roundtrip(demo_text):
 
 
 def test_export_targets(demo_text):
-    from xmcdtools.export import export_project
+    from dichroscope.export import export_project
     idx = export_project(demo_text, ("TEY", "TFY2"), log=lambda *a: None)
     ok = [i for i in idx if i.get("file")]
     assert len(ok) == 6
@@ -105,7 +105,7 @@ def test_export_targets(demo_text):
 
 
 def test_inventory_and_suggest(demo_text):
-    from xmcdtools.inventory import scan_folder, suggest_datasets
+    from dichroscope.inventory import scan_folder, suggest_datasets
     infos = scan_folder(demo_text.raw_dir("BT1"))
     rows = suggest_datasets(infos, "BT1", "NiI2")
     assert [(r["kind"], r["first_scan"], r["last_scan"]) for r in rows] == [
@@ -114,7 +114,7 @@ def test_inventory_and_suggest(demo_text):
 
 
 def test_gui_model(demo_text):
-    from xmcdtools.gui.model import Session
+    from dichroscope.gui.model import Session
     s = Session(demo_text)
     r = s.process(demo_text.get_row("DEMO_XMCD_Ni_p14T"), "TEY")
     assert not r.error and len(r.step_figs) == 5 and r.sumrule_fig is not None and r.qc_fig is not None
@@ -134,7 +134,7 @@ def test_legacy_layout(tmp_path):
 
 
 def test_init_and_cli(tmp_path):
-    from xmcdtools.cli import main
+    from dichroscope.cli import main
     assert main(["init", str(tmp_path / "p")]) == 0
     p = Project.open(str(tmp_path / "p"))
     assert p.rows() == [] and os.path.exists(os.path.join(p.root, "ANALYSIS_GUIDE.md"))
@@ -142,7 +142,7 @@ def test_init_and_cli(tmp_path):
 
 
 def test_edge_override(tmp_path):
-    from xmcdtools.edges import EDGES
+    from dichroscope.edges import EDGES
     init_project(str(tmp_path))
     with open(tmp_path / "project.toml", "a") as f:
         f.write("\n[edges.Ni]\nn_h = 1.5\n")
@@ -193,7 +193,7 @@ def test_i10_missing_channel_and_em_temperature(tmp_path):
 
 @needs_h5
 def test_i10_sweeps(tmp_path):
-    from xmcdtools import hystrun
+    from dichroscope import hystrun
     proj = make_demo_project(str(tmp_path / "demo"), fmt="nexus")
     rec = io.read_sweep(proj.scan_paths(proj.get_row("DEMO_HYST_Ni"))[0], "TFY2")
     assert rec["kind"] == "grid" and rec["pol"] == ["pc", "nc"] and rec["sig"].ndim == 3

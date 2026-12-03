@@ -2,11 +2,11 @@
 
 A beamline file describes where the data are in the raw files (detector channels, field / temperature /
 angle paths, polarisation labels) and beamline-specific rules (sample temperature at base, I0 threshold,
-measurement geometry). The built-in configurations live in ``xmcdtools/configs`` (``i10.toml``). A user
+measurement geometry). The built-in configurations live in ``dichroscope/configs`` (``i10.toml``). A user
 file only needs the keys that differ: it is merged on top of the built-in file named in
 ``[beamline] base`` (default ``i10``).
 
-    from xmcdtools.config import load_beamline
+    from dichroscope.config import load_beamline
     cfg = load_beamline("i10")                 # built-in
     cfg = load_beamline("my_beamline.toml")    # user file merged on i10
     cfg.channel("TFY_side")                    # -> 19
@@ -35,13 +35,13 @@ def _read_toml(path):
 
 
 def _builtin(name):
-    ref = resources.files("xmcdtools").joinpath("configs", f"{name}.toml")
+    ref = resources.files("dichroscope").joinpath("configs", f"{name}.toml")
     with ref.open("rb") as f:
         return _toml.load(f)
 
 
 def builtin_names():
-    return sorted(p.name[:-5] for p in resources.files("xmcdtools").joinpath("configs").iterdir()
+    return sorted(p.name[:-5] for p in resources.files("dichroscope").joinpath("configs").iterdir()
                   if p.name.endswith(".toml"))
 
 
