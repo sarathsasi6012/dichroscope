@@ -37,7 +37,10 @@ xmcdtools = "dichroscope.cli:main"       # old name, kept for one release
 dichroscope-studio = "dichroscope.gui:main"
 
 [project.urls]
-Source = "https://github.com/<user>/dichroscope"
+Homepage = "https://github.com/sarathsasi6012/dichroscope"
+Source = "https://github.com/sarathsasi6012/dichroscope"
+Issues = "https://github.com/sarathsasi6012/dichroscope/issues"
+Changelog = "https://github.com/sarathsasi6012/dichroscope/blob/main/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 where = ["src"]
