@@ -7,7 +7,7 @@ name = "dichroscope"
 version = "0.1.0"
 description = "XAS / XMCD / XMLD data reduction, sum rules and hysteresis loops for soft X-ray absorption (Diamond I10 reader included)"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Sarath Sasi" }]
 keywords = ["XAS", "XMCD", "XMLD", "X-ray magnetic circular dichroism", "sum rules", "synchrotron", "NeXus", "Diamond I10"]

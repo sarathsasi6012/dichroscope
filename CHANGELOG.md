@@ -9,6 +9,8 @@ Renamed: **xmcdtools is now dichroscope**; the desktop application is **Dichrosc
 - Projects without project.toml (`Project.from_index`) write to `dichroscope_output/`; an existing
   `xmcdtools_output/` folder is still used.
 - Numbers unchanged.
+- Python 3.10 or newer is required (3.9 is end-of-life and no longer available on GitHub's test
+  machines). The tests on GitHub run on Python 3.10, 3.12 and 3.14.
 
 ## 2026-11-30
 GUI:

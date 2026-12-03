@@ -20,7 +20,7 @@ from importlib import resources
 
 try:                                    # Python >= 3.11
     import tomllib as _toml
-except ModuleNotFoundError:             # pragma: no cover - Python 3.9/3.10
+except ModuleNotFoundError:             # pragma: no cover - Python 3.10
     try:
         import tomli as _toml
     except ModuleNotFoundError:
